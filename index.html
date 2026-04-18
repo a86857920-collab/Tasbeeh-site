@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تطبيق التسبيح</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #0f172a;
+    color: white;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    margin-top: 50px;
+}
+
+.zikr {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.count {
+    font-size: 60px;
+    margin: 20px 0;
+}
+
+button {
+    padding: 15px 25px;
+    margin: 5px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.tasbeeh {
+    background: #22c55e;
+    color: white;
+}
+
+.reset {
+    background: #ef4444;
+    color: white;
+}
+
+.change {
+    background: #3b82f6;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="zikr" id="zikr">سبحان الله</div>
+    <div class="count" id="count">0</div>
+
+    <button class="tasbeeh" onclick="increment()">تسبيح</button><br>
+    <button class="reset" onclick="reset()">إعادة</button>
+    <button class="change" onclick="changeZikr()">تغيير الذكر</button>
+</div>
+
+<script>
+let count = 0;
+
+let azkar = [
+    "سبحان الله",
+    "الحمد لله",
+    "الله أكبر",
+    "لا إله إلا الله",
+    "أستغفر الله"
+];
+
+let currentIndex = 0;
+
+function increment() {
+    count++;
+    updateUI();
+    saveData();
+}
+
+function reset() {
+    count = 0;
+    updateUI();
+    saveData();
+}
+
+function changeZikr() {
+    currentIndex = (currentIndex + 1) % azkar.length;
+    count = 0;
+    updateUI();
+    saveData();
+}
+
+function updateUI() {
+    document.getElementById("count").innerText = count;
+    document.getElementById("zikr").innerText = azkar[currentIndex];
+}
+
+function saveData() {
+    localStorage.setItem("count", count);
+    localStorage.setItem("zikrIndex", currentIndex);
+}
+
+function loadData() {
+    let savedCount = localStorage.getItem("count");
+    let savedIndex = localStorage.getItem("zikrIndex");
+
+    if (savedCount !== null) count = parseInt(savedCount);
+    if (savedIndex !== null) currentIndex = parseInt(savedIndex);
+
+    updateUI();
+}
+
+window.onload = loadData;
+</script>
+
+</body>
+</html>
